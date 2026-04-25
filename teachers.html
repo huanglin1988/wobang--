@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优秀师资 - 温州沃邦</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .teachers-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        .teachers-section h3 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .teacher-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .teacher-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .teacher-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+            font-weight: bold;
+        }
+        .teacher-avatar img {
+            display: none;
+        }
+        .teacher-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .teacher-title {
+            color: #3498db;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .teacher-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .teacher-link {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border-radius: 50px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .teacher-link:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        .teachers-photo {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .teachers-photo h3 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        .photo-container {
+            text-align: center;
+        }
+        .photo-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="温州沃邦" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="levels.html">水平分类</a></li>
+                <li><a href="listening.html" target="_blank">听力</a></li>
+                <li><a href="speaking.html" target="_blank">口语</a></li>
+                <li><a href="reading.html" target="_blank">阅读</a></li>
+                <li><a href="writing.html" target="_blank">写作</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h2>优秀师资</h2>
+            <p>专业教师团队，助力提分之路</p>
+        </div>
+    </section>
+
+    <!-- 师资团队 -->
+    <section class="teachers-section">
+        <div class="container">
+            <h3>专业师资团队</h3>
+            <div class="teachers-grid">
+                <div class="teacher-item">
+                    <div class="teacher-avatar">王</div>
+                    <h4 class="teacher-name">王斌斌</h4>
+                    <p class="teacher-title">校长</p>
+                    <p class="teacher-desc">多年雅思教学经验，深谙雅思考试规律，帮助数千名学生实现高分梦想。</p>
+                    <a href="mailto:wangbinbin@wenzhouwobang.com" class="teacher-link">联系王老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">A</div>
+                    <h4 class="teacher-name">Amy</h4>
+                    <p class="teacher-title">副校长</p>
+                    <p class="teacher-desc">专注雅思写作教学，独特的教学方法是学生写作提分的关键。</p>
+                    <a href="mailto:amy@wenzhouwobang.com" class="teacher-link">联系Amy老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">严</div>
+                    <h4 class="teacher-name">严俨</h4>
+                    <p class="teacher-title">学术校长</p>
+                    <p class="teacher-desc">丰富的教学经验，擅长制定个性化学习计划，帮助学生突破学习瓶颈。</p>
+                    <a href="mailto:yanyan@wenzhouwobang.com" class="teacher-link">联系严老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">王</div>
+                    <h4 class="teacher-name">王卉</h4>
+                    <p class="teacher-title">教研总监</p>
+                    <p class="teacher-desc">专注于雅思教学研究，开发了一套有效的提分方法，深受学生喜爱。</p>
+                    <a href="mailto:wanghui@wenzhouwobang.com" class="teacher-link">联系王老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">袁</div>
+                    <h4 class="teacher-name">袁锋</h4>
+                    <p class="teacher-title">教研总监</p>
+                    <p class="teacher-desc">擅长听力和口语教学，注重实战训练，帮助学生快速提升语言能力。</p>
+                    <a href="mailto:yuanfeng@wenzhouwobang.com" class="teacher-link">联系袁老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">嵇</div>
+                    <h4 class="teacher-name">嵇丽</h4>
+                    <p class="teacher-title">资深名师</p>
+                    <p class="teacher-desc">专注阅读教学，独特的解题技巧帮助学生在阅读考试中取得高分。</p>
+                    <a href="mailto:jili@wenzhouwobang.com" class="teacher-link">联系嵇老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">张</div>
+                    <h4 class="teacher-name">张天雪</h4>
+                    <p class="teacher-title">资深名师</p>
+                    <p class="teacher-desc">擅长口语教学，注重学生表达能力的培养，帮助学生在口语考试中脱颖而出。</p>
+                    <a href="mailto:zhangtianxue@wenzhouwobang.com" class="teacher-link">联系张老师</a>
+                </div>
+                <div class="teacher-item">
+                    <div class="teacher-avatar">叶</div>
+                    <h4 class="teacher-name">叶小晴</h4>
+                    <p class="teacher-title">资深名师</p>
+                    <p class="teacher-desc">专注写作教学，帮助学生掌握写作技巧，提高写作水平。</p>
+                    <a href="mailto:yexiaoqing@wenzhouwobang.com" class="teacher-link">联系叶老师</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 师资墙照片 -->
+    <section class="teachers-photo">
+        <div class="container">
+            <h3>沃邦师资墙</h3>
+            <div class="photo-container">
+                <img src="teachers-wall.jpg" alt="沃邦师资墙">
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>温州沃邦</h3>
+                    <p>专业雅思提分机构</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">首页</a>
+                    <a href="levels.html">水平分类</a>
+                    <a href="listening.html" target="_blank">听力</a>
+                    <a href="speaking.html" target="_blank">口语</a>
+                    <a href="reading.html" target="_blank">阅读</a>
+                    <a href="writing.html" target="_blank">写作</a>
+                    <a href="about.html">关于我们</a>
+                </div>
+                <div class="footer-contact">
+                    <p>电话：0577-12345678</p>
+                    <p>微信：wenzhouwobang</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 温州沃邦. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优秀学员 - 温州沃邦</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .students-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        .students-section h3 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .student-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .student-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .student-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #3498db;
+        }
+        .student-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .student-score {
+            color: #3498db;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .student-school {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .student-quote {
+            font-style: italic;
+            color: #666;
+            line-height: 1.6;
+        }
+        .success-wall {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .success-wall h3 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+        .success-photo {
+            text-align: center;
+        }
+        .success-photo img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="logo.png" alt="温州沃邦" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="levels.html">水平分类</a></li>
+                <li><a href="listening.html" target="_blank">听力</a></li>
+                <li><a href="speaking.html" target="_blank">口语</a></li>
+                <li><a href="reading.html" target="_blank">阅读</a></li>
+                <li><a href="writing.html" target="_blank">写作</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h2>优秀学员</h2>
+            <p>成功案例，见证提分奇迹</p>
+        </div>
+    </section>
+
+    <!-- 学员案例 -->
+    <section class="students-section">
+        <div class="container">
+            <h3>学员成功案例</h3>
+            <div class="students-grid">
+                <div class="student-item">
+                    <div class="student-avatar">张</div>
+                    <h4 class="student-name">张同学</h4>
+                    <p class="student-score">雅思总分7.5分</p>
+                    <p class="student-school">录取院校：英国曼彻斯特大学</p>
+                    <p class="student-quote">"在沃邦的学习让我找到了正确的学习方法，老师的指导非常专业，最终取得了理想的成绩。"</p>
+                </div>
+                <div class="student-item">
+                    <div class="student-avatar">李</div>
+                    <h4 class="student-name">李同学</h4>
+                    <p class="student-score">雅思总分7.0分</p>
+                    <p class="student-school">录取院校：澳大利亚墨尔本大学</p>
+                    <p class="student-quote">"从5.5分到7分，沃邦老师的个性化教学方案帮助我实现了质的飞跃。"</p>
+                </div>
+                <div class="student-item">
+                    <div class="student-avatar">王</div>
+                    <h4 class="student-name">王同学</h4>
+                    <p class="student-score">雅思总分7.5分</p>
+                    <p class="student-school">录取院校：加拿大多伦多大学</p>
+                    <p class="student-quote">"沃邦的实战训练让我在考试中更加自信，感谢老师们的辛勤付出。"</p>
+                </div>
+                <div class="student-item">
+                    <div class="student-avatar">陈</div>
+                    <h4 class="student-name">陈同学</h4>
+                    <p class="student-score">雅思总分7.0分</p>
+                    <p class="student-school">录取院校：美国纽约大学</p>
+                    <p class="student-quote">"老师的专业指导和个性化的学习计划让我的提分之路更加顺畅。"</p>
+                </div>
+                <div class="student-item">
+                    <div class="student-avatar">林</div>
+                    <h4 class="student-name">林同学</h4>
+                    <p class="student-score">雅思总分7.5分</p>
+                    <p class="student-school">录取院校：英国剑桥大学</p>
+                    <p class="student-quote">"沃邦的教学方法非常系统，帮助我全面提升了英语能力，最终实现了名校梦。"</p>
+                </div>
+                <div class="student-item">
+                    <div class="student-avatar">吴</div>
+                    <h4 class="student-name">吴同学</h4>
+                    <p class="student-score">雅思总分7.0分</p>
+                    <p class="student-school">录取院校：澳大利亚悉尼大学</p>
+                    <p class="student-quote">"从6分到7分，沃邦老师的耐心指导让我突破了瓶颈，成功拿到了理想的分数。"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 高分喜报墙 -->
+    <section class="success-wall">
+        <div class="container">
+            <h3>高分喜报墙</h3>
+            <div class="success-photo">
+                <img src="success-wall.jpg" alt="高分喜报墙">
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>温州沃邦</h3>
+                    <p>专业雅思提分机构</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">首页</a>
+                    <a href="levels.html">水平分类</a>
+                    <a href="listening.html" target="_blank">听力</a>
+                    <a href="speaking.html" target="_blank">口语</a>
+                    <a href="reading.html" target="_blank">阅读</a>
+                    <a href="writing.html" target="_blank">写作</a>
+                    <a href="about.html">关于我们</a>
+                </div>
+                <div class="footer-contact">
+                    <p>电话：0577-12345678</p>
+                    <p>微信：wenzhouwobang</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 温州沃邦. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
