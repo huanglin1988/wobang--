@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生信息输入</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="container">
+                <div class="logo">
+                    <h1>学生成长轨迹系统</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="student-input.html" class="active">学生信息输入</a></li>
+                    <li><a href="student-growth.html">成长轨迹展示</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="container">
+            <div class="tracker-header">
+                <h2>学生信息输入</h2>
+                <p>输入学生信息，上传照片，批量导入考试成绩和课程表</p>
+            </div>
+
+            <div class="tracker-content" style="margin-top: 30px;">
+                <div class="form-section" style="background: #fff; border-radius: 10px; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                    <form id="studentForm">
+                        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="studentName">学生姓名 *</label>
+                                <input type="text" id="studentName" name="studentName" placeholder="请输入学生姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentAge">年龄</label>
+                                <input type="number" id="studentAge" name="studentAge" placeholder="请输入年龄">
+                            </div>
+                            <div class="form-group">
+                                <label for="studentLevel">初始英语水平</label>
+                                <select id="studentLevel" name="studentLevel">
+                                    <option value="beginner">初级</option>
+                                    <option value="intermediate" selected>中级</option>
+                                    <option value="advanced">高级</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentGoal">学习目标</label>
+                                <input type="text" id="studentGoal" name="studentGoal" placeholder="请输入学习目标">
+                            </div>
+                            <div class="form-group">
+                                <label for="startDate">开始学习日期 *</label>
+                                <input type="date" id="startDate" name="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentPhoto">照片上传</label>
+                                <input type="file" id="studentPhoto" name="studentPhoto" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="notes">备注信息</label>
+                            <textarea id="notes" name="notes" placeholder="请输入备注信息"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="batchImport">批量导入考试成绩</label>
+                            <textarea id="batchImport" name="batchImport" placeholder="按格式输入学生考试成绩，每行格式：姓名,考试时间,听力,阅读,写作,口语,总分数"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="courseImport">批量导入课程表</label>
+                            <textarea id="courseImport" name="courseImport" placeholder="粘贴完整的课程表数据，系统会自动解析"></textarea>
+                        </div>
+                        <div style="margin-top: 30px;">
+                            <button type="button" class="btn btn-primary" onclick="addStudentData()">添加学生数据</button>
+                            <button type="button" class="btn btn-secondary" onclick="addProgressData()" style="margin-left: 10px;">添加学习进度</button>
+                            <button type="button" class="btn btn-secondary" onclick="batchImportData()" style="margin-left: 10px;">批量导入成绩</button>
+                            <button type="button" class="btn btn-secondary" onclick="importCourseData()" style="margin-left: 10px;">导入课程表</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 学生成长轨迹系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 学生数据
+        let studentData = {
+            name: '',
+            age: '',
+            level: '',
+            goal: '',
+            startDate: '',
+            photo: '',
+            notes: '',
+            progress: {
+                listening: 0,
+                speaking: 0,
+                reading: 0,
+                writing: 0
+            },
+            timeline: [],
+            exams: [],
+            courses: []
+        };
+        
+        // 所有学生数据
+        let allStudents = [];
+        
+        // 从本地存储加载数据
+        function loadFromLocalStorage() {
+            const storedStudents = localStorage.getItem('students');
+            if (storedStudents) {
+                allStudents = JSON.parse(storedStudents);
+            }
+        }
+        
+        // 保存数据到本地存储
+        function saveToLocalStorage() {
+            localStorage.setItem('students', JSON.stringify(allStudents));
+        }
+        
+        // 添加学生数据
+        function addStudentData() {
+            const form = document.getElementById('studentForm');
+            const name = form.studentName.value;
+            const age = form.studentAge.value;
+            const level = form.studentLevel.value;
+            const goal = form.studentGoal.value;
+            const startDate = form.startDate.value;
+            const notes = form.notes.value;
+            const photo = form.studentPhoto.files[0];
+            
+            if (!name || !age || !level || !goal || !startDate) {
+                alert('请填写所有必填字段');
+                return;
+            }
+            
+            // 检查学生是否已存在
+            const existingStudentIndex = allStudents.findIndex(student => student.name === name);
+            
+            // 更新学生数据
+            studentData.name = name;
+            studentData.age = age;
+            studentData.level = level;
+            studentData.goal = goal;
+            studentData.startDate = startDate;
+            studentData.notes = notes;
+            
+            // 处理照片
+            if (photo) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    studentData.photo = e.target.result;
+                    saveStudent();
+                };
+                reader.readAsDataURL(photo);
+            } else {
+                saveStudent();
+            }
+            
+            function saveStudent() {
+                // 添加初始时间线项目
+                if (studentData.timeline.length === 0) {
+                    addTimelineItem('开始学习', '开始学习之旅', new Date().toISOString().split('T')[0]);
+                }
+                
+                // 更新或添加学生
+                if (existingStudentIndex >= 0) {
+                    allStudents[existingStudentIndex] = JSON.parse(JSON.stringify(studentData));
+                } else {
+                    allStudents.push(JSON.parse(JSON.stringify(studentData)));
+                }
+                
+                // 保存到本地存储
+                saveToLocalStorage();
+                
+                alert('学生数据已保存');
+                // 重置表单
+                form.reset();
+            }
+        }
+        
+        // 添加学习进度
+        function addProgressData() {
+            const name = document.getElementById('studentName').value;
+            if (!name) {
+                alert('请先输入学生姓名');
+                return;
+            }
+            
+            // 查找学生
+            let student = allStudents.find(s => s.name === name);
+            if (!student) {
+                alert('未找到该学生，请先添加学生数据');
+                return;
+            }
+            
+            // 模拟进度更新
+            student.progress.listening = Math.min(100, student.progress.listening + 10);
+            student.progress.speaking = Math.min(100, student.progress.speaking + 10);
+            student.progress.reading = Math.min(100, student.progress.reading + 10);
+            student.progress.writing = Math.min(100, student.progress.writing + 10);
+            
+            // 添加时间线项目
+            student.timeline.push({
+                title: '学习进度更新',
+                content: '听力、口语、阅读、写作各提升10%',
+                date: new Date().toISOString().split('T')[0]
+            });
+            
+            // 保存到本地存储
+            saveToLocalStorage();
+            
+            alert('学习进度已更新');
+        }
+        
+        // 添加时间线项目
+        function addTimelineItem(title, content, date) {
+            studentData.timeline.push({
+                title: title,
+                content: content,
+                date: date
+            });
+        }
+        
+        // 批量导入数据
+        function batchImportData() {
+            const batchData = document.getElementById('batchImport').value.trim();
+            if (!batchData) {
+                alert('请输入批量导入数据');
+                return;
+            }
+            
+            const lines = batchData.split('\n');
+            let importedCount = 0;
+            
+            lines.forEach(line => {
+                if (line.trim() === '') return;
+                
+                const parts = line.split('\t').filter(p => p.trim() !== '');
+                if (parts.length < 7) return;
+                
+                const name = parts[0].trim();
+                const examTime = parts[1].trim();
+                const listening = parseFloat(parts[2]) || 0;
+                const reading = parseFloat(parts[3]) || 0;
+                const writing = parseFloat(parts[4]) || 0;
+                const speaking = parseFloat(parts[5]) || 0;
+                const total = parseFloat(parts[6]) || 0;
+                
+                // 查找或创建学生
+                let student = allStudents.find(s => s.name === name);
+                if (!student) {
+                    student = {
+                        name: name,
+                        age: '',
+                        level: 'intermediate',
+                        goal: '提高英语水平',
+                        startDate: new Date().toISOString().split('T')[0],
+                        photo: '',
+                        notes: '',
+                        progress: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        timeline: [],
+                        exams: [],
+                        courses: []
+                    };
+                    allStudents.push(student);
+                }
+                
+                // 添加考试记录
+                if (!student.exams) {
+                    student.exams = [];
+                }
+                student.exams.push({
+                    time: examTime,
+                    listening: listening,
+                    reading: reading,
+                    writing: writing,
+                    speaking: speaking,
+                    total: total
+                });
+                
+                // 更新进度
+                if (examTime.includes('学后')) {
+                    student.progress.listening = Math.min(100, Math.round((listening / 9) * 100));
+                    student.progress.speaking = Math.min(100, Math.round((speaking / 9) * 100));
+                    student.progress.reading = Math.min(100, Math.round((reading / 9) * 100));
+                    student.progress.writing = Math.min(100, Math.round((writing / 9) * 100));
+                    
+                    // 添加时间线项目
+                    student.timeline.push({
+                        title: '考试成绩更新',
+                        content: `${examTime}：听力 ${listening}，阅读 ${reading}，写作 ${writing}，口语 ${speaking}，总分 ${total}`,
+                        date: new Date().toISOString().split('T')[0]
+                    });
+                }
+                
+                importedCount++;
+            });
+            
+            // 保存到本地存储
+            saveToLocalStorage();
+            
+            alert(`成功导入 ${importedCount} 条考试记录`);
+            // 清空导入框
+            document.getElementById('batchImport').value = '';
+        }
+        
+        // 导入课程表数据
+        function importCourseData() {
+            const courseData = document.getElementById('courseImport').value.trim();
+            if (!courseData) {
+                alert('请输入课程表数据');
+                return;
+            }
+            
+            const lines = courseData.split('\n');
+            let importedCount = 0;
+            let courseDates = [];
+            
+            // 解析课程日期
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].includes('2026/4/11') || lines[i].includes('2026/4/18') || lines[i].includes('2026/4/25') || lines[i].includes('2026/5/1') || lines[i].includes('2026/5/2') || lines[i].includes('2026/5/16')) {
+                    const dateParts = lines[i].split('\t').filter(p => p.trim() !== '');
+                    courseDates = dateParts.slice(4); // 从第5列开始是日期
+                    break;
+                }
+            }
+            
+            // 解析学生课程数据
+            for (let i = 0; i < lines.length; i++) {
+                const parts = lines[i].split('\t').filter(p => p.trim() !== '');
+                if (parts.length >= 4 && !isNaN(parts[0]) && parts[2].trim() !== '') {
+                    const name = parts[2].trim();
+                    const grade = parts[3].trim();
+                    const notes = parts[4] ? parts[4].trim() : '';
+                    
+                    // 查找或创建学生
+                    let student = allStudents.find(s => s.name === name);
+                    if (!student) {
+                        student = {
+                            name: name,
+                            age: '',
+                            level: 'intermediate',
+                            goal: '提高英语水平',
+                            startDate: new Date().toISOString().split('T')[0],
+                            photo: '',
+                            notes: notes,
+                            progress: {
+                                listening: 0,
+                                speaking: 0,
+                                reading: 0,
+                                writing: 0
+                            },
+                            timeline: [],
+                            exams: [],
+                            courses: []
+                        };
+                        allStudents.push(student);
+                    } else {
+                        // 更新备注信息
+                        if (notes && !student.notes) {
+                            student.notes = notes;
+                        }
+                    }
+                    
+                    // 解析课程详情
+                    for (let j = 0; j < courseDates.length; j++) {
+                        const dateIndex = 5 + j * 2; // 课程详情从第6列开始，每两列一个日期
+                        if (parts[dateIndex] && parts[dateIndex].trim() !== '') {
+                            const courseDetail = parts[dateIndex].trim();
+                            const taskDetail = parts[dateIndex + 1] ? parts[dateIndex + 1].trim() : '';
+                            
+                            student.courses.push({
+                                date: courseDates[j].trim(),
+                                courseDetail: courseDetail,
+                                taskDetail: taskDetail
+                            });
+                            
+                            // 添加时间线项目
+                            student.timeline.push({
+                                title: '课程学习',
+                                content: `${courseDates[j].trim()}: ${courseDetail}\n任务: ${taskDetail}`,
+                                date: courseDates[j].trim()
+                            });
+                            
+                            importedCount++;
+                        }
+                    }
+                }
+            }
+            
+            // 保存到本地存储
+            saveToLocalStorage();
+            
+            alert(`成功导入 ${importedCount} 条课程记录`);
+            // 清空导入框
+            document.getElementById('courseImport').value = '';
+        }
+        
+        // 初始化
+        window.addEventListener('load', function() {
+            loadFromLocalStorage();
+        });
+    </script>
+</body>
+</html>
