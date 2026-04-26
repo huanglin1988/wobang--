@@ -9,404 +9,306 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        .growth-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-        
-        @media (max-width: 1200px) {
-            .growth-content {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .card {
-            background: #fff;
-            border-radius: 10px;
+        .growth-container {
+            max-width: 1400px;
+            margin: 0 auto;
             padding: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .growth-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        .growth-header h2 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        
+        .growth-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box input {
+            padding: 12px 20px;
+            width: 300px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .student-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
             margin-bottom: 30px;
         }
         
-        .card h4 {
-            margin-top: 0;
-            margin-bottom: 20px;
-            color: #333;
-            border-bottom: 2px solid #3498db;
+        .student-header {
+            display: flex;
+            align-items: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .student-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            margin-right: 30px;
+        }
+        
+        .student-basic-info {
+            flex: 1;
+        }
+        
+        .student-basic-info h3 {
+            margin: 0 0 15px 0;
+            font-size: 28px;
+            color: #2c3e50;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .info-item {
+            padding: 8px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .info-item strong {
+            color: #2c3e50;
+        }
+        
+        .student-body {
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin: 0 0 20px 0;
             padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 24px;
+            background: #3498db;
+            border-radius: 3px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
         
         .chart-container {
             position: relative;
             height: 300px;
-            margin: 20px 0;
+            margin-top: 15px;
         }
         
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-        }
-        
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #3498db;
-        }
-        
-        .timeline-item {
-            position: relative;
+        .info-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             margin-bottom: 20px;
         }
         
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -35px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #3498db;
-        }
-        
-        .timeline-date {
-            font-weight: bold;
-            color: #3498db;
-            margin-bottom: 5px;
-        }
-        
-        .timeline-content h5 {
-            margin: 0 0 5px 0;
-            color: #333;
-        }
-        
-        .timeline-content p {
-            margin: 0;
-            color: #666;
-            font-size: 14px;
-        }
-        
-        .profile-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .profile-photo {
-            margin-right: 30px;
-        }
-        
-        .profile-photo img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #333;
-        }
-        
-        .profile-info h3 {
-            margin: 0 0 10px 0;
-            color: #333;
-        }
-        
-        .profile-info p {
-            margin: 5px 0;
-            color: #666;
-        }
-        
-        .progress-section {
-            margin-bottom: 30px;
-        }
-        
-        .progress-item {
-            margin-bottom: 15px;
-        }
-        
-        .progress-item .progress-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #333;
-        }
-        
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: #f0f0f0;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            transition: width 0.3s ease;
-        }
-        
-        .listening-fill {
-            background: #3498db;
-        }
-        
-        .speaking-fill {
-            background: #2ecc71;
-        }
-        
-        .reading-fill {
-            background: #f39c12;
-        }
-        
-        .writing-fill {
-            background: #9b59b6;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-        }
-        
-        .btn-primary {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        
-        .btn-secondary {
-            background-color: #95a5a6;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #7f8c8d;
-        }
-        
-        .btn-success {
-            background-color: #2ecc71;
-            color: white;
-        }
-        
-        .btn-success:hover {
-            background-color: #27ae60;
-        }
-        
-        .search-container {
-            margin: 30px 0;
-        }
-        
-        .search-container input {
-            padding: 12px 20px;
-            width: 300px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+        .info-card h4 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
             font-size: 16px;
         }
         
-        .exam-table, .course-table {
+        .info-card p {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .table-container {
             overflow-x: auto;
-            margin-top: 20px;
+            margin-top: 15px;
         }
         
         table {
             width: 100%;
             border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
         }
         
         th, td {
-            padding: 10px;
-            border: 1px solid #ddd;
+            padding: 12px 15px;
             text-align: left;
+            border-bottom: 1px solid #eee;
         }
         
         th {
-            background-color: #f9f9f9;
-            font-weight: bold;
+            background: #3498db;
+            color: white;
+            font-weight: 600;
         }
         
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
+        tr:hover {
+            background: #f5f5f5;
         }
         
-        .student-profile {
-            background: #fff;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
+        .teacher-table {
+            margin-top: 15px;
         }
         
-        .tracker-header {
+        .teacher-table th {
+            background: #9b59b6;
+        }
+        
+        .no-data {
             text-align: center;
-            margin-bottom: 30px;
-        }
-        
-        .tracker-header h2 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        
-        .tracker-header p {
-            color: #666;
+            padding: 40px;
+            color: #999;
             font-size: 16px;
         }
         
-        .learning-portrait {
-            margin-top: 20px;
-        }
-        
-        .portrait-tags {
+        .profile-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 10px;
+            margin-top: 15px;
         }
         
         .tag {
-            padding: 5px 15px;
+            padding: 6px 16px;
             border-radius: 20px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
         }
         
-        .tag-positive {
-            background-color: #e8f5e8;
-            color: #2ecc71;
+        .tag-green {
+            background: #e8f5e9;
+            color: #2e7d32;
         }
         
-        .tag-negative {
-            background-color: #ffebee;
-            color: #e74c3c;
+        .tag-blue {
+            background: #e3f2fd;
+            color: #1565c0;
         }
         
-        .tag-neutral {
-            background-color: #e3f2fd;
-            color: #3498db;
+        .tag-orange {
+            background: #fff3e0;
+            color: #ef6c00;
         }
         
-        /* 成长轨迹垂直时间轴样式 */
-        .growth-timeline {
-            position: relative;
-            padding-left: 60px;
-            margin-top: 20px;
+        .tag-purple {
+            background: #f3e5f5;
+            color: #7b1fa2;
         }
         
-        .growth-timeline::before {
-            content: '';
-            position: absolute;
-            left: 25px;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(to bottom, #ff9800, #9c27b0);
-            border-radius: 2px;
+        .full-width {
+            grid-column: 1 / -1;
         }
         
-        .growth-item {
-            position: relative;
-            margin-bottom: 40px;
-        }
-        
-        .growth-item::before {
-            content: '';
-            position: absolute;
-            left: -60px;
-            top: 10px;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #fff;
-            border: 4px solid #3498db;
-            z-index: 1;
-        }
-        
-        .growth-badge {
-            position: absolute;
-            left: -80px;
-            top: 0;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: white;
-            font-size: 14px;
-            z-index: 2;
-        }
-        
-        .growth-badge.level-1 {
-            background: #ff9800;
-        }
-        
-        .growth-badge.level-2 {
-            background: #ffeb3b;
-            color: #333;
-        }
-        
-        .growth-badge.level-3 {
-            background: #4caf50;
-        }
-        
-        .growth-badge.level-4 {
-            background: #2196f3;
-        }
-        
-        .growth-badge.level-5 {
-            background: #9c27b0;
-        }
-        
-        .growth-content {
-            background: #f9f9f9;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-left: 4px solid #3498db;
-        }
-        
-        .growth-content h5 {
-            margin: 0 0 10px 0;
-            color: #333;
-            font-size: 18px;
-        }
-        
-        .growth-content p {
-            margin: 0;
-            color: #666;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        
-        .growth-milestone {
-            position: absolute;
-            right: -100px;
-            top: 10px;
-            background: #f39c12;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            transform: rotate(45deg);
-            z-index: 3;
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .student-photo {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
     <header>
         <nav>
             <div class="container">
@@ -423,167 +325,137 @@
         </nav>
     </header>
 
-    <!-- 主要内容 -->
     <main>
-        <div class="container">
-            <div class="tracker-header">
+        <div class="growth-container">
+            <div class="growth-header">
                 <h2>学生成长轨迹展示</h2>
                 <p>搜索学生姓名，查看详细的学习轨迹和成长历程</p>
-                <div class="search-container" style="margin-top: 30px;">
-                    <input type="text" id="studentSearch" placeholder="输入学生姓名搜索..." style="padding: 12px 20px; width: 300px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px;">
-                    <button class="btn btn-primary" onclick="searchStudent()" style="margin-left: 10px;">搜索</button>
-                    <button class="btn btn-secondary" onclick="showAllStudents()" style="margin-left: 10px;">查看所有学生</button>
-                    <button class="btn btn-success" onclick="downloadPDF()" style="margin-left: 10px;">下载PDF</button>
+                <div class="search-box">
+                    <input type="text" id="studentSearch" placeholder="输入学生姓名搜索...">
+                    <button class="btn btn-primary" onclick="searchStudent()">搜索</button>
+                    <button class="btn btn-secondary" onclick="showAllStudents()">查看所有学生</button>
+                    <button class="btn btn-success" onclick="downloadPDF()">下载PDF</button>
                 </div>
             </div>
 
-            <div class="tracker-content" style="margin-top: 30px;">
-                <div class="student-profile">
-                    <div class="profile-header">
-                        <div class="profile-photo">
-                            <img id="profilePhoto" src="" alt="学生照片">
-                        </div>
-                        <div class="profile-info">
+            <div id="studentContent">
+                <div class="student-card">
+                    <div class="student-header">
+                        <img id="profilePhoto" class="student-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23ddd'/%3E%3Ctext x='60' y='65' text-anchor='middle' fill='%23999' font-size='14'%3E暂无照片%3C/text%3E%3C/svg%3E" alt="学生照片">
+                        <div class="student-basic-info">
                             <h3 id="displayName">未选择学生</h3>
-                            <p id="displayAge">年龄：</p>
-                            <p id="displayLevel">初始水平：</p>
-                            <p id="displayGoal">学习目标：</p>
-                            <p id="displayStartDate">开始学习日期：</p>
-                            <div class="learning-portrait">
-                                <h4>学习画像</h4>
-                                <div id="portraitTags" class="portrait-tags">
-                                    <!-- 学习画像标签将通过JavaScript动态添加 -->
-                                </div>
+                            <div class="info-grid">
+                                <div class="info-item"><strong>年龄：</strong><span id="displayAge">-</span></div>
+                                <div class="info-item"><strong>初始水平：</strong><span id="displayLevel">-</span></div>
+                                <div class="info-item"><strong>学习目标：</strong><span id="displayGoal">-</span></div>
+                                <div class="info-item"><strong>开始学习日期：</strong><span id="displayStartDate">-</span></div>
+                                <div class="info-item"><strong>就读学校：</strong><span id="displaySchool">-</span></div>
+                                <div class="info-item"><strong>备注信息：</strong><span id="displayNotes">-</span></div>
                             </div>
+                            <div class="profile-tags" id="profileTags"></div>
                         </div>
                     </div>
-                </div>
-
-                <div class="growth-content">
-                    <!-- 左侧内容 -->
-                    <div>
-                        <!-- 学习进度 -->
-                        <div class="card">
-                            <h4>学习进度</h4>
-                            <div class="progress-item">
-                                <div class="progress-label">
-                                    <span>听力</span>
-                                    <span id="listeningProgress">0%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="listeningBar" class="progress-fill listening-fill" style="width: 0%;"></div>
+                    
+                    <div class="student-body">
+                        <div class="content-grid">
+                            <div class="chart-card">
+                                <h4 class="section-title">学习时间分配（小时/周）</h4>
+                                <div class="chart-container">
+                                    <canvas id="timeDistributionChart"></canvas>
                                 </div>
                             </div>
-                            <div class="progress-item">
-                                <div class="progress-label">
-                                    <span>口语</span>
-                                    <span id="speakingProgress">0%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="speakingBar" class="progress-fill speaking-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                            <div class="progress-item">
-                                <div class="progress-label">
-                                    <span>阅读</span>
-                                    <span id="readingProgress">0%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="readingBar" class="progress-fill reading-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                            <div class="progress-item">
-                                <div class="progress-label">
-                                    <span>写作</span>
-                                    <span id="writingProgress">0%</span>
-                                </div>
-                                <div class="progress-bar">
-                                    <div id="writingBar" class="progress-fill writing-fill" style="width: 0%;"></div>
+                            
+                            <div class="chart-card">
+                                <h4 class="section-title">学科能力雷达图</h4>
+                                <div class="chart-container">
+                                    <canvas id="radarChart"></canvas>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- 学习时间线 -->
-                        <div class="card">
-                            <h4>学习时间线</h4>
-                            <div id="timeline" class="timeline">
-                                <!-- 时间线项目将通过JavaScript动态添加 -->
+                        
+                        <div class="content-grid">
+                            <div class="full-width">
+                                <div class="info-card">
+                                    <h4 class="section-title">学习课程</h4>
+                                    <div id="displayCourseInfo" class="info-content">
+                                        <p class="no-data">暂无学习课程信息</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- 成长轨迹垂直时间轴 -->
-                        <div class="card">
-                            <h4>成长轨迹</h4>
-                            <div id="growthTimeline" class="growth-timeline" style="position: relative; padding-left: 50px; margin-top: 20px;">
-                                <!-- 成长轨迹项目将通过JavaScript动态添加 -->
+                        
+                        <div class="content-grid">
+                            <div class="full-width">
+                                <div class="info-card">
+                                    <h4 class="section-title">成长寄语</h4>
+                                    <div id="displayGrowthMessage">
+                                        <p class="no-data">暂无成长寄语</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- 学习行为分布 -->
-                        <div class="card">
-                            <h4>学习行为分布</h4>
-                            <div class="chart-container">
-                                <canvas id="behaviorChart"></canvas>
+                        
+                        <div class="content-grid">
+                            <div class="full-width">
+                                <div class="info-card">
+                                    <h4 class="section-title">考试成绩</h4>
+                                    <div class="info-grid" style="margin-bottom: 20px;">
+                                        <div class="info-item"><strong>入学考试：</strong><span id="displayEntranceExam">-</span></div>
+                                        <div class="info-item"><strong>模考成绩：</strong><span id="displayMockExam">-</span></div>
+                                        <div class="info-item"><strong>结业成绩：</strong><span id="displayGraduationExam">-</span></div>
+                                    </div>
+                                    
+                                    <h4 style="margin: 20px 0 15px 0; color: #2c3e50;">考试成绩历史</h4>
+                                    <div class="table-container">
+                                        <table id="examTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>考试时间</th>
+                                                    <th>听力</th>
+                                                    <th>阅读</th>
+                                                    <th>写作</th>
+                                                    <th>口语</th>
+                                                    <th>总分数</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="examTableBody">
+                                                <tr><td colspan="6" class="no-data">暂无考试记录</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 右侧内容 -->
-                    <div>
-                        <!-- 学科雷达图 -->
-                        <div class="card">
-                            <h4>学科能力雷达图</h4>
-                            <div class="chart-container">
-                                <canvas id="radarChart"></canvas>
+                        
+                        <div class="content-grid">
+                            <div class="full-width">
+                                <div class="info-card">
+                                    <h4 class="section-title">学管评价</h4>
+                                    <div id="displayStudentManagerEvaluation">
+                                        <p class="no-data">暂无学管评价</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- 学习时长趋势 -->
-                        <div class="card">
-                            <h4>学习时长趋势</h4>
-                            <div class="chart-container">
-                                <canvas id="studyTimeChart"></canvas>
-                            </div>
-                        </div>
-
-                        <!-- 考试成绩 -->
-                        <div class="card">
-                            <h4>考试成绩历史</h4>
-                            <div class="exam-table">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>考试时间</th>
-                                            <th>听力</th>
-                                            <th>阅读</th>
-                                            <th>写作</th>
-                                            <th>口语</th>
-                                            <th>总分数</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="examTableBody">
-                                        <!-- 考试成绩将通过JavaScript动态添加 -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <!-- 课程表 -->
-                        <div class="card">
-                            <h4>课程表</h4>
-                            <div class="course-table">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>日期</th>
-                                            <th>课程详情</th>
-                                            <th>学习任务</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="courseTableBody">
-                                        <!-- 课程表将通过JavaScript动态添加 -->
-                                    </tbody>
-                                </table>
+                        
+                        <div class="content-grid">
+                            <div class="full-width">
+                                <div class="info-card">
+                                    <h4 class="section-title">老师寄语</h4>
+                                    <div class="table-container teacher-table" id="teacherMessageContainer">
+                                        <table id="teacherMessageTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>学科老师</th>
+                                                    <th>寄语</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="teacherMessageBody">
+                                                <tr><td colspan="2" class="no-data">暂无老师寄语</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -592,7 +464,6 @@
         </div>
     </main>
 
-    <!-- 页脚 -->
     <footer>
         <div class="container">
             <p>&copy; 2026 学生成长轨迹系统. 保留所有权利.</p>
@@ -600,7 +471,6 @@
     </footer>
 
     <script>
-        // 学生数据
         let studentData = {
             name: '',
             age: '',
@@ -608,121 +478,42 @@
             goal: '',
             startDate: '',
             photo: '',
+            school: '',
             notes: '',
-            progress: {
-                listening: 0,
-                speaking: 0,
-                reading: 0,
-                writing: 0
-            },
+            studyTime: { listening: 0, speaking: 0, reading: 0, writing: 0 },
+            courseInfo: '',
+            growthMessage: '',
+            entranceExam: '',
+            mockExam: '',
+            graduationExam: '',
+            studentManagerEvaluation: '',
+            teacherMessage: [],
+            progress: { listening: 0, speaking: 0, reading: 0, writing: 0 },
             timeline: [],
             exams: [],
             courses: []
         };
         
-        // 所有学生数据
         let allStudents = [];
-        
-        // 学习趋势数据
-        let chartData = {
-            labels: [],
-            datasets: [
-                {
-                    label: '听力',
-                    data: [],
-                    borderColor: 'rgba(54, 162, 235, 1)',
-                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                    tension: 0.1
-                },
-                {
-                    label: '口语',
-                    data: [],
-                    borderColor: 'rgba(75, 192, 192, 1)',
-                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                    tension: 0.1
-                },
-                {
-                    label: '阅读',
-                    data: [],
-                    borderColor: 'rgba(255, 206, 86, 1)',
-                    backgroundColor: 'rgba(255, 206, 86, 0.2)',
-                    tension: 0.1
-                },
-                {
-                    label: '写作',
-                    data: [],
-                    borderColor: 'rgba(153, 102, 255, 1)',
-                    backgroundColor: 'rgba(153, 102, 255, 0.2)',
-                    tension: 0.1
-                }
-            ]
-        };
-        
-        // 图表实例
-        let progressChart;
+        let timeDistributionChart;
         let radarChart;
-        let studyTimeChart;
-        let behaviorChart;
         
-        // 初始化图表
+        function loadFromLocalStorage() {
+            const stored = localStorage.getItem('students');
+            if (stored) {
+                allStudents = JSON.parse(stored);
+            }
+        }
+        
         function initChart() {
-            // 学习趋势图表
-            const progressCtx = document.getElementById('studyTimeChart').getContext('2d');
-            progressChart = new Chart(progressCtx, {
-                type: 'line',
-                data: chartData,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            max: 100
-                        }
-                    }
-                }
-            });
-            
-            // 学科雷达图
-            const radarCtx = document.getElementById('radarChart').getContext('2d');
-            radarChart = new Chart(radarCtx, {
-                type: 'radar',
+            const timeCtx = document.getElementById('timeDistributionChart').getContext('2d');
+            timeDistributionChart = new Chart(timeCtx, {
+                type: 'bar',
                 data: {
                     labels: ['听力', '口语', '阅读', '写作'],
                     datasets: [{
-                        label: '当前水平',
+                        label: '学习时间（小时/周）',
                         data: [0, 0, 0, 0],
-                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                        borderColor: 'rgba(54, 162, 235, 1)',
-                        pointBackgroundColor: 'rgba(54, 162, 235, 1)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(54, 162, 235, 1)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        r: {
-                            angleLines: {
-                                display: true
-                            },
-                            suggestedMin: 0,
-                            suggestedMax: 100
-                        }
-                    }
-                }
-            });
-            
-            // 学习行为分布图
-            const behaviorCtx = document.getElementById('behaviorChart').getContext('2d');
-            behaviorChart = new Chart(behaviorCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['课程学习', '习题练习', '资料查阅', '互动交流'],
-                    datasets: [{
-                        data: [40, 30, 20, 10],
                         backgroundColor: [
                             'rgba(54, 162, 235, 0.7)',
                             'rgba(75, 192, 192, 0.7)',
@@ -740,346 +531,171 @@
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: false
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: { display: true, text: '小时/周' }
+                        }
+                    }
+                }
+            });
+            
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+            radarChart = new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['听力', '口语', '阅读', '写作'],
+                    datasets: [{
+                        label: '能力水平',
+                        data: [5.5, 5.5, 5.5, 5.5],
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+                        pointBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 1,
+                            suggestedMax: 9,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
                 }
             });
         }
         
-        // 从本地存储加载数据
-        function loadFromLocalStorage() {
-            const storedStudents = localStorage.getItem('students');
-            if (storedStudents) {
-                allStudents = JSON.parse(storedStudents);
-            }
-        }
-        
-        // 更新显示
         function updateDisplay() {
-            // 更新学生信息
             document.getElementById('displayName').textContent = studentData.name || '未选择学生';
-            document.getElementById('displayAge').textContent = `年龄：${studentData.age || '-'}`;
-            document.getElementById('displayLevel').textContent = `初始水平：${studentData.level === 'beginner' ? '初级' : studentData.level === 'intermediate' ? '中级' : studentData.level === 'advanced' ? '高级' : '-'}`;
-            document.getElementById('displayGoal').textContent = `学习目标：${studentData.goal || '-'}`;
-            document.getElementById('displayStartDate').textContent = `开始学习日期：${studentData.startDate || '-'}`;
+            document.getElementById('displayAge').textContent = studentData.age || '-';
+            document.getElementById('displayLevel').textContent = getLevelText(studentData.level);
+            document.getElementById('displayGoal').textContent = studentData.goal || '-';
+            document.getElementById('displayStartDate').textContent = studentData.startDate || '-';
+            document.getElementById('displaySchool').textContent = studentData.school || '-';
+            document.getElementById('displayNotes').textContent = studentData.notes || '-';
             
-            // 更新照片
             if (studentData.photo) {
                 document.getElementById('profilePhoto').src = studentData.photo;
             } else {
-                document.getElementById('profilePhoto').src = '';
+                document.getElementById('profilePhoto').src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\' viewBox=\'0 0 120 120\'%3E%3Ccircle cx=\'60\' cy=\'60\' r=\'60\' fill=\'%23ddd\'/%3E%3Ctext x=\'60\' y=\'65\' text-anchor=\'middle\' fill=\'%23999\' font-size=\'14\'%3E暂无照片%3C/text%3E%3C/svg%3E';
             }
             
-            // 更新进度条
-            document.getElementById('listeningProgress').textContent = `${studentData.progress.listening}%`;
-            document.getElementById('listeningBar').style.width = `${studentData.progress.listening}%`;
+            document.getElementById('displayCourseInfo').innerHTML = studentData.courseInfo 
+                ? `<p>${studentData.courseInfo}</p>` 
+                : '<p class="no-data">暂无学习课程信息</p>';
             
-            document.getElementById('speakingProgress').textContent = `${studentData.progress.speaking}%`;
-            document.getElementById('speakingBar').style.width = `${studentData.progress.speaking}%`;
+            document.getElementById('displayGrowthMessage').innerHTML = studentData.growthMessage 
+                ? `<p>${studentData.growthMessage}</p>` 
+                : '<p class="no-data">暂无成长寄语</p>';
             
-            document.getElementById('readingProgress').textContent = `${studentData.progress.reading}%`;
-            document.getElementById('readingBar').style.width = `${studentData.progress.reading}%`;
+            document.getElementById('displayEntranceExam').textContent = studentData.entranceExam || '-';
+            document.getElementById('displayMockExam').textContent = studentData.mockExam || '-';
+            document.getElementById('displayGraduationExam').textContent = studentData.graduationExam || '-';
             
-            document.getElementById('writingProgress').textContent = `${studentData.progress.writing}%`;
-            document.getElementById('writingBar').style.width = `${studentData.progress.writing}%`;
+            document.getElementById('displayStudentManagerEvaluation').innerHTML = studentData.studentManagerEvaluation 
+                ? `<p>${studentData.studentManagerEvaluation}</p>` 
+                : '<p class="no-data">暂无学管评价</p>';
             
-            // 更新学习画像标签
-            updatePortraitTags();
-            
-            // 更新时间线
-            updateTimeline();
-            
-            // 更新考试成绩表格
+            updateTeacherMessageTable();
             updateExamTable();
-            
-            // 更新课程表
-            updateCourseTable();
-            
-            // 更新图表
             updateChart();
-            
-            // 更新成长轨迹
-            updateGrowthTimeline();
+            updateProfileTags();
         }
         
-        // 更新成长轨迹
-        function updateGrowthTimeline() {
-            const growthTimeline = document.getElementById('growthTimeline');
-            growthTimeline.innerHTML = '';
-            
-            // 基于学生数据生成成长轨迹
-            const growthStages = [
-                {
-                    level: 1,
-                    title: '我开始学习了',
-                    content: `开始了英语学习之旅，初始水平为${studentData.level === 'beginner' ? '初级' : studentData.level === 'intermediate' ? '中级' : studentData.level === 'advanced' ? '高级' : '未知'}，设定了学习目标：${studentData.goal || '未设定'}。`,
-                    milestone: false
-                },
-                {
-                    level: 2,
-                    title: '我进步了',
-                    content: '通过努力学习，听力、口语、阅读、写作各方面都有了明显的进步，掌握了更多的词汇和语法知识。',
-                    milestone: false
-                },
-                {
-                    level: 3,
-                    title: '我学会了',
-                    content: '能够熟练运用英语进行日常交流，阅读能力和写作水平都有了显著提高，开始尝试更复杂的学习内容。',
-                    milestone: false
-                },
-                {
-                    level: 4,
-                    title: '我做到了',
-                    content: '通过了重要的考试，成绩达到了预期目标，英语能力得到了认可，为未来的学习和生活打下了坚实的基础。',
-                    milestone: false
-                },
-                {
-                    level: 5,
-                    title: '我毕业了',
-                    content: '完成了英语学习课程，收获了满满的知识和技能，准备好迎接新的挑战，未来可期。',
-                    milestone: true
-                }
-            ];
-            
-            // 根据学生的学习进度和考试成绩调整成长阶段
-            if (studentData.exams && studentData.exams.length > 0) {
-                const latestExam = studentData.exams[studentData.exams.length - 1];
-                if (latestExam.total >= 7) {
-                    growthStages[4].milestone = true;
-                } else if (latestExam.total >= 6) {
-                    growthStages[3].milestone = true;
-                } else if (latestExam.total >= 5) {
-                    growthStages[2].milestone = true;
-                } else if (latestExam.total >= 4) {
-                    growthStages[1].milestone = true;
-                }
-            }
-            
-            // 计算总体学习进度
-            const overallProgress = (studentData.progress.listening + studentData.progress.speaking + studentData.progress.reading + studentData.progress.writing) / 4;
-            
-            // 根据学习进度显示相应的成长阶段
-            const visibleStages = growthStages.filter((stage, index) => {
-                return index === 0 || overallProgress >= (index * 25);
-            });
-            
-            // 生成成长轨迹项目
-            visibleStages.forEach((stage, index) => {
-                const growthItem = document.createElement('div');
-                growthItem.className = 'growth-item';
-                
-                const badgeClass = `growth-badge level-${stage.level}`;
-                
-                growthItem.innerHTML = `
-                    <div class="${badgeClass}">${stage.level}</div>
-                    ${stage.milestone ? '<div class="growth-milestone">达成</div>' : ''}
-                    <div class="growth-content">
-                        <h5>${stage.title}</h5>
-                        <p>${stage.content}</p>
-                    </div>
-                `;
-                
-                growthTimeline.appendChild(growthItem);
-            });
+        function getLevelText(level) {
+            const levels = { 'beginner': '初级', 'intermediate': '中级', 'advanced': '高级' };
+            return levels[level] || '-';
         }
         
-        // 更新学习画像标签
-        function updatePortraitTags() {
-            const portraitTags = document.getElementById('portraitTags');
-            portraitTags.innerHTML = '';
-            
-            // 生成学习画像标签
-            const tags = [];
-            
-            // 基于学习进度生成标签
-            if (studentData.progress.listening > 80) {
-                tags.push({ text: '听力达人', type: 'positive' });
-            } else if (studentData.progress.listening < 50) {
-                tags.push({ text: '听力需加强', type: 'negative' });
-            }
-            
-            if (studentData.progress.speaking > 80) {
-                tags.push({ text: '口语流利', type: 'positive' });
-            } else if (studentData.progress.speaking < 50) {
-                tags.push({ text: '口语需加强', type: 'negative' });
-            }
-            
-            if (studentData.progress.reading > 80) {
-                tags.push({ text: '阅读高手', type: 'positive' });
-            } else if (studentData.progress.reading < 50) {
-                tags.push({ text: '阅读需加强', type: 'negative' });
-            }
-            
-            if (studentData.progress.writing > 80) {
-                tags.push({ text: '写作能手', type: 'positive' });
-            } else if (studentData.progress.writing < 50) {
-                tags.push({ text: '写作需加强', type: 'negative' });
-            }
-            
-            // 基于考试成绩生成标签
-            if (studentData.exams && studentData.exams.length > 0) {
-                const latestExam = studentData.exams[studentData.exams.length - 1];
-                if (latestExam.total > 7) {
-                    tags.push({ text: '成绩优秀', type: 'positive' });
-                } else if (latestExam.total < 5) {
-                    tags.push({ text: '成绩需提升', type: 'negative' });
-                }
-            }
-            
-            // 基于课程数量生成标签
-            if (studentData.courses && studentData.courses.length > 10) {
-                tags.push({ text: '学习积极', type: 'positive' });
-            }
-            
-            // 基于时间线生成标签
-            if (studentData.timeline && studentData.timeline.length > 5) {
-                tags.push({ text: '学习丰富', type: 'positive' });
-            }
-            
-            // 添加默认标签
-            if (tags.length === 0) {
-                tags.push({ text: '学习中', type: 'neutral' });
-            }
-            
-            // 显示标签
-            tags.forEach(tag => {
-                const tagElement = document.createElement('span');
-                tagElement.className = `tag tag-${tag.type}`;
-                tagElement.textContent = tag.text;
-                portraitTags.appendChild(tagElement);
-            });
-        }
-        
-        // 更新时间线
-        function updateTimeline() {
-            const timeline = document.getElementById('timeline');
-            timeline.innerHTML = '';
-            
-            if (studentData.timeline && studentData.timeline.length > 0) {
-                studentData.timeline.forEach(item => {
-                    const timelineItem = document.createElement('div');
-                    timelineItem.className = 'timeline-item';
-                    timelineItem.innerHTML = `
-                        <div class="timeline-date">${item.date}</div>
-                        <div class="timeline-content">
-                            <h5>${item.title}</h5>
-                            <p>${item.content}</p>
-                        </div>
-                    `;
-                    timeline.appendChild(timelineItem);
-                });
+        function updateTeacherMessageTable() {
+            const tbody = document.getElementById('teacherMessageBody');
+            if (Array.isArray(studentData.teacherMessage) && studentData.teacherMessage.length > 0) {
+                tbody.innerHTML = studentData.teacherMessage.map(msg => `
+                    <tr>
+                        <td>${msg.teacher || '-'}</td>
+                        <td>${msg.message || '-'}</td>
+                    </tr>
+                `).join('');
             } else {
-                timeline.innerHTML = '<p style="text-align: center; color: #999;">暂无时间线记录</p>';
+                tbody.innerHTML = '<tr><td colspan="2" class="no-data">暂无老师寄语</td></tr>';
             }
         }
         
-        // 更新考试成绩表格
         function updateExamTable() {
-            const tableBody = document.getElementById('examTableBody');
-            tableBody.innerHTML = '';
-            
-            if (studentData.exams && studentData.exams.length > 0) {
-                studentData.exams.forEach(exam => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.time}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.listening}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.reading}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.writing}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.speaking}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd;">${exam.total}</td>
-                    `;
-                    tableBody.appendChild(row);
-                });
+            const tbody = document.getElementById('examTableBody');
+            if (Array.isArray(studentData.exams) && studentData.exams.length > 0) {
+                tbody.innerHTML = studentData.exams.map(exam => `
+                    <tr>
+                        <td>${exam.time || '-'}</td>
+                        <td>${exam.listening || '-'}</td>
+                        <td>${exam.reading || '-'}</td>
+                        <td>${exam.writing || '-'}</td>
+                        <td>${exam.speaking || '-'}</td>
+                        <td>${exam.total || '-'}</td>
+                    </tr>
+                `).join('');
             } else {
-                const row = document.createElement('tr');
-                row.innerHTML = `<td colspan="6" style="padding: 20px; border: 1px solid #ddd; text-align: center;">暂无考试记录</td>`;
-                tableBody.appendChild(row);
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">暂无考试记录</td></tr>';
             }
         }
         
-        // 更新课程表
-        function updateCourseTable() {
-            const tableBody = document.getElementById('courseTableBody');
-            tableBody.innerHTML = '';
-            
-            if (studentData.courses && studentData.courses.length > 0) {
-                studentData.courses.forEach(course => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td style="padding: 10px; border: 1px solid #ddd;">${course.date}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; white-space: pre-wrap;">${course.courseDetail}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; white-space: pre-wrap;">${course.taskDetail}</td>
-                    `;
-                    tableBody.appendChild(row);
-                });
-            } else {
-                const row = document.createElement('tr');
-                row.innerHTML = `<td colspan="3" style="padding: 20px; border: 1px solid #ddd; text-align: center;">暂无课程记录</td>`;
-                tableBody.appendChild(row);
-            }
-        }
-        
-        // 更新图表数据
         function updateChart() {
-            // 清空图表数据
-            chartData.labels = [];
-            chartData.datasets.forEach(dataset => dataset.data = []);
-            
-            // 从考试成绩生成图表数据
-            if (studentData.exams) {
-                studentData.exams.forEach(exam => {
-                    if (exam.time.includes('学后')) {
-                        chartData.labels.push(exam.time);
-                        chartData.datasets[0].data.push(Math.round((exam.listening / 9) * 100));
-                        chartData.datasets[1].data.push(Math.round((exam.speaking / 9) * 100));
-                        chartData.datasets[2].data.push(Math.round((exam.reading / 9) * 100));
-                        chartData.datasets[3].data.push(Math.round((exam.writing / 9) * 100));
-                    }
-                });
-            }
-            
-            // 更新学习趋势图表
-            if (progressChart) {
-                progressChart.update();
-            }
-            
-            // 更新学科雷达图
-            if (radarChart) {
-                radarChart.data.datasets[0].data = [
-                    studentData.progress.listening,
-                    studentData.progress.speaking,
-                    studentData.progress.reading,
-                    studentData.progress.writing
+            if (timeDistributionChart) {
+                timeDistributionChart.data.datasets[0].data = [
+                    studentData.studyTime?.listening || 0,
+                    studentData.studyTime?.speaking || 0,
+                    studentData.studyTime?.reading || 0,
+                    studentData.studyTime?.writing || 0
                 ];
+                timeDistributionChart.update();
+            }
+            
+            if (radarChart) {
+                let listening = 5.5, speaking = 5.5, reading = 5.5, writing = 5.5;
+                if (studentData.exams?.length > 0) {
+                    const latest = studentData.exams[studentData.exams.length - 1];
+                    listening = latest.listening || 5.5;
+                    speaking = latest.speaking || 5.5;
+                    reading = latest.reading || 5.5;
+                    writing = latest.writing || 5.5;
+                }
+                radarChart.data.datasets[0].data = [listening, speaking, reading, writing];
                 radarChart.update();
             }
-            
-            // 更新学习行为分布图
-            if (behaviorChart) {
-                // 基于课程和考试数据生成行为分布
-                let courseCount = studentData.courses ? studentData.courses.length : 0;
-                let examCount = studentData.exams ? studentData.exams.length : 0;
-                let timelineCount = studentData.timeline ? studentData.timeline.length : 0;
-                
-                // 计算行为分布数据
-                const total = courseCount + examCount + timelineCount + 5; // 添加默认值避免除零
-                const coursePercentage = Math.round((courseCount / total) * 100);
-                const examPercentage = Math.round((examCount / total) * 100);
-                const timelinePercentage = Math.round((timelineCount / total) * 100);
-                const interactionPercentage = 100 - coursePercentage - examPercentage - timelinePercentage;
-                
-                // 确保百分比不为负数
-                behaviorChart.data.datasets[0].data = [
-                    Math.max(0, coursePercentage),
-                    Math.max(0, examPercentage),
-                    Math.max(0, timelinePercentage),
-                    Math.max(0, interactionPercentage)
-                ];
-                behaviorChart.update();
-            }
         }
         
-        // 搜索学生
+        function updateProfileTags() {
+            const container = document.getElementById('profileTags');
+            const tags = [];
+            
+            if (studentData.exams?.length > 0) {
+                const latest = studentData.exams[studentData.exams.length - 1];
+                if (latest.total > 7) tags.push({ text: '成绩优秀', class: 'tag-green' });
+                else if (latest.total < 5) tags.push({ text: '需要提升', class: 'tag-orange' });
+            }
+            
+            if (studentData.studyTime) {
+                const total = studentData.studyTime.listening + studentData.studyTime.speaking + 
+                              studentData.studyTime.reading + studentData.studyTime.writing;
+                if (total > 30) tags.push({ text: '学习刻苦', class: 'tag-blue' });
+                else if (total < 10) tags.push({ text: '需多努力', class: 'tag-orange' });
+            }
+            
+            if (studentData.level === 'advanced') tags.push({ text: '基础扎实', class: 'tag-purple' });
+            else if (studentData.level === 'beginner') tags.push({ text: '初学入门', class: 'tag-blue' });
+            
+            if (tags.length === 0) tags.push({ text: '学习中', class: 'tag-blue' });
+            
+            container.innerHTML = tags.map(tag => `<span class="tag ${tag.class}">${tag.text}</span>`).join('');
+        }
+        
         function searchStudent() {
             const searchTerm = document.getElementById('studentSearch').value.trim();
             if (!searchTerm) {
@@ -1087,11 +703,10 @@
                 return;
             }
             
-            const foundStudent = allStudents.find(student => student.name === searchTerm);
-            if (foundStudent) {
-                // 加载学生数据
-                studentData = JSON.parse(JSON.stringify(foundStudent));
-                // 更新显示
+            loadFromLocalStorage();
+            const found = allStudents.find(s => s.name === searchTerm);
+            if (found) {
+                studentData = JSON.parse(JSON.stringify(found));
                 updateDisplay();
                 alert('找到学生：' + searchTerm);
             } else {
@@ -1099,42 +714,37 @@
             }
         }
         
-        // 查看所有学生
         function showAllStudents() {
+            loadFromLocalStorage();
             if (allStudents.length === 0) {
                 alert('没有保存的学生数据');
                 return;
             }
             
-            let studentList = '保存的学生：\n';
-            allStudents.forEach((student, index) => {
-                studentList += `${index + 1}. ${student.name}\n`;
+            let list = '保存的学生：\n';
+            allStudents.forEach((s, i) => {
+                list += `${i + 1}. ${s.name}\n`;
             });
             
-            const selectedStudent = prompt(studentList + '\n请输入学生序号查看详情：');
-            const index = parseInt(selectedStudent) - 1;
+            const selected = prompt(list + '\n请输入学生序号查看详情：');
+            const idx = parseInt(selected) - 1;
             
-            if (!isNaN(index) && index >= 0 && index < allStudents.length) {
-                // 加载学生数据
-                studentData = JSON.parse(JSON.stringify(allStudents[index]));
-                // 更新显示
+            if (!isNaN(idx) && idx >= 0 && idx < allStudents.length) {
+                studentData = JSON.parse(JSON.stringify(allStudents[idx]));
                 updateDisplay();
             }
         }
         
-        // 下载PDF
         function downloadPDF() {
             if (!studentData.name) {
                 alert('请先选择一个学生');
                 return;
             }
             
-            // 使用html2canvas将页面内容转换为图片，然后插入到PDF中
-            const content = document.querySelector('.tracker-content');
-            
+            const content = document.querySelector('.student-card');
             html2canvas(content, {
-                scale: 2, // 提高清晰度
-                useCORS: true, // 允许加载跨域图片
+                scale: 2,
+                useCORS: true,
                 logging: false
             }).then(canvas => {
                 const { jsPDF } = window.jspdf;
@@ -1143,26 +753,20 @@
                 const pageHeight = 295;
                 const imgHeight = canvas.height * imgWidth / canvas.width;
                 let heightLeft = imgHeight;
-                
-                const doc = new jsPDF('p', 'mm', 'a4');
                 let position = 0;
                 
-                // 直接添加内容图片，不使用标题页
+                const doc = new jsPDF('p', 'mm', 'a4');
                 while (heightLeft > 0) {
                     doc.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
                     heightLeft -= pageHeight;
                     position -= pageHeight;
-                    if (heightLeft > 0) {
-                        doc.addPage();
-                    }
+                    if (heightLeft > 0) doc.addPage();
                 }
                 
-                // 保存PDF
                 doc.save(`${studentData.name}_成长轨迹报告.pdf`);
             });
         }
         
-        // 初始化
         window.addEventListener('load', function() {
             loadFromLocalStorage();
             initChart();

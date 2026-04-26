@@ -12,7 +12,7 @@
         <nav>
             <div class="container">
                 <div class="logo">
-                    <h1>学生成长轨迹系统</h1>
+                    <h1><img src="https://via.placeholder.com/100x50?text=沃邦教育" alt="沃邦教育" style="height: 50px; vertical-align: middle; margin-right: 10px;">学生成长轨迹系统</h1>
                 </div>
                 <ul class="nav-links">
                     <li><a href="index.html">首页</a></li>
@@ -61,6 +61,10 @@
                                 <input type="date" id="startDate" name="startDate" required>
                             </div>
                             <div class="form-group">
+                                <label for="school">就读学校</label>
+                                <input type="text" id="school" name="school" placeholder="输入学生就读的学校">
+                            </div>
+                            <div class="form-group">
                                 <label for="studentPhoto">照片上传</label>
                                 <input type="file" id="studentPhoto" name="studentPhoto" accept="image/*">
                             </div>
@@ -70,6 +74,127 @@
                             <textarea id="notes" name="notes" placeholder="请输入备注信息"></textarea>
                         </div>
                         <div class="form-group" style="margin-top: 20px;">
+                            <label>学习时间分配（小时/周）</label>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                                <div>
+                                    <label for="listeningTime">听力</label>
+                                    <input type="number" id="listeningTime" name="listeningTime" placeholder="听力学习时间" min="1" max="10" value="5" step="0.5">
+                                </div>
+                                <div>
+                                    <label for="speakingTime">口语</label>
+                                    <input type="number" id="speakingTime" name="speakingTime" placeholder="口语学习时间" min="1" max="10" value="5" step="0.5">
+                                </div>
+                                <div>
+                                    <label for="readingTime">阅读</label>
+                                    <input type="number" id="readingTime" name="readingTime" placeholder="阅读学习时间" min="1" max="10" value="5" step="0.5">
+                                </div>
+                                <div>
+                                    <label for="writingTime">写作</label>
+                                    <input type="number" id="writingTime" name="writingTime" placeholder="写作学习时间" min="1" max="10" value="5" step="0.5">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="courses">学习课程</label>
+                            <textarea id="courses" name="courses" placeholder="请输入学习课程，如：雅思1V1、Unlock预备等"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="growthMessage">成长寄语</label>
+                            <textarea id="growthMessage" name="growthMessage" placeholder="请输入成长寄语，鼓励学生继续努力"></textarea>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="entranceExam">入学考试成绩</label>
+                            <input type="text" id="entranceExam" name="entranceExam" placeholder="输入入学考试成绩">
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="mockExam">模考成绩</label>
+                            <input type="text" id="mockExam" name="mockExam" placeholder="输入模考成绩">
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="graduationExam">结业成绩</label>
+                            <input type="text" id="graduationExam" name="graduationExam" placeholder="输入结业成绩">
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>详细考试成绩</label>
+                            <div style="margin-bottom: 10px;">
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="addExamRow()">添加考试记录</button>
+                            </div>
+                            <div style="max-height: 300px; overflow-y: auto;">
+                                <table id="examTable" style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+                                    <thead>
+                                        <tr style="background-color: #f2f2f2;">
+                                            <th style="padding: 10px; border: 1px solid #ddd;">考试时间</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">听力</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">阅读</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">写作</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">口语</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">总分数</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd; width: 80px;">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="examTableBody">
+                                        <tr>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="date" class="exam-time" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="number" class="exam-listening" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="number" class="exam-reading" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="number" class="exam-writing" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="number" class="exam-speaking" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="number" class="exam-total" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                                <button type="button" class="btn btn-sm btn-danger" onclick="removeExamRow(this)">删除</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="studentManagerEvaluation">学管评价</label>
+                            <textarea id="studentManagerEvaluation" name="studentManagerEvaluation" placeholder="输入学管评价"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>老师寄语</label>
+                            <div style="margin-bottom: 10px;">
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="addTeacherMessageRow()">添加行</button>
+                            </div>
+                            <table id="teacherMessageTable" style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+                                <thead>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <th style="padding: 10px; border: 1px solid #ddd;">学科老师</th>
+                                        <th style="padding: 10px; border: 1px solid #ddd;">寄语</th>
+                                        <th style="padding: 10px; border: 1px solid #ddd; width: 80px;">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">
+                                            <input type="text" class="teacher-name" placeholder="输入学科老师" style="width: 100%; padding: 5px;">
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">
+                                            <textarea class="teacher-message" placeholder="输入寄语" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                                        </td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="removeTeacherMessageRow(this)">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
                             <label for="batchImport">批量导入考试成绩</label>
                             <textarea id="batchImport" name="batchImport" placeholder="按格式输入学生考试成绩，每行格式：姓名,考试时间,听力,阅读,写作,口语,总分数"></textarea>
                         </div>
@@ -77,11 +202,25 @@
                             <label for="courseImport">批量导入课程表</label>
                             <textarea id="courseImport" name="courseImport" placeholder="粘贴完整的课程表数据，系统会自动解析"></textarea>
                         </div>
-                        <div style="margin-top: 30px;">
-                            <button type="button" class="btn btn-primary" onclick="addStudentData()">添加学生数据</button>
-                            <button type="button" class="btn btn-secondary" onclick="addProgressData()" style="margin-left: 10px;">添加学习进度</button>
-                            <button type="button" class="btn btn-secondary" onclick="batchImportData()" style="margin-left: 10px;">批量导入成绩</button>
-                            <button type="button" class="btn btn-secondary" onclick="importCourseData()" style="margin-left: 10px;">导入课程表</button>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="batchStudentImport">批量导入学生信息</label>
+                            <textarea id="batchStudentImport" name="batchStudentImport" placeholder="按格式输入学生信息，每行格式：姓名,年龄,初始水平(初级/中级/高级),学习目标,开始学习日期,听力时间,口语时间,阅读时间,写作时间,学习课程,成长寄语"></textarea>
+                        </div>
+                        <div style="margin-top: 30px; display: flex; justify-content: flex-end; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-secondary" onclick="addProgressData()" style="margin: 5px;">添加学习进度</button>
+                            <button type="button" class="btn btn-secondary" onclick="batchImportData()" style="margin: 5px;">批量导入成绩</button>
+                            <button type="button" class="btn btn-secondary" onclick="importCourseData()" style="margin: 5px;">导入课程表</button>
+                            <button type="button" class="btn btn-secondary" onclick="batchImportStudentData()" style="margin: 5px;">批量导入学生信息</button>
+                            <button type="button" class="btn btn-success" onclick="importPresetStudents()" style="margin: 5px;">导入预设学生</button>
+                            <button type="button" class="btn btn-secondary" onclick="editStudentData()" style="margin: 5px;"><span class="icon">✏️</span> 编辑学生数据</button>
+                            <button type="button" class="btn btn-primary" onclick="addStudentData()" style="margin: 5px;"><span class="icon">💾</span> 保存学生数据</button>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="editStudentSelect">选择学生进行编辑</label>
+                            <select id="editStudentSelect" name="editStudentSelect" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                <option value="">请选择学生</option>
+                                <!-- 学生选项将通过JavaScript动态添加 -->
+                            </select>
                         </div>
                     </form>
                 </div>
@@ -105,7 +244,21 @@
             goal: '',
             startDate: '',
             photo: '',
+            school: '',
             notes: '',
+            studyTime: {
+                listening: 0,
+                speaking: 0,
+                reading: 0,
+                writing: 0
+            },
+            courseInfo: '',
+            growthMessage: '',
+            entranceExam: '',
+            mockExam: '',
+            graduationExam: '',
+            studentManagerEvaluation: '',
+            teacherMessage: [],
             progress: {
                 listening: 0,
                 speaking: 0,
@@ -133,6 +286,76 @@
             localStorage.setItem('students', JSON.stringify(allStudents));
         }
         
+        // 添加老师寄语行
+        function addTeacherMessageRow() {
+            const tableBody = document.querySelector('#teacherMessageTable tbody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="text" class="teacher-name" placeholder="输入学科老师" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <textarea class="teacher-message" placeholder="输入寄语" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeTeacherMessageRow(this)">删除</button>
+                </td>
+            `;
+            tableBody.appendChild(newRow);
+        }
+        
+        // 删除老师寄语行
+        function removeTeacherMessageRow(button) {
+            const row = button.closest('tr');
+            const tableBody = row.closest('tbody');
+            if (tableBody.children.length > 1) {
+                row.remove();
+            } else {
+                alert('至少需要保留一行老师寄语');
+            }
+        }
+        
+        // 添加考试记录行
+        function addExamRow() {
+            const tableBody = document.querySelector('#examTableBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="date" class="exam-time" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="number" class="exam-listening" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="number" class="exam-reading" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="number" class="exam-writing" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="number" class="exam-speaking" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="number" class="exam-total" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeExamRow(this)">删除</button>
+                </td>
+            `;
+            tableBody.appendChild(newRow);
+        }
+        
+        // 删除考试记录行
+        function removeExamRow(button) {
+            const row = button.closest('tr');
+            const tableBody = row.closest('tbody');
+            if (tableBody.children.length > 1) {
+                row.remove();
+            } else {
+                alert('至少需要保留一行考试记录');
+            }
+        }
+        
         // 添加学生数据
         function addStudentData() {
             const form = document.getElementById('studentForm');
@@ -141,8 +364,45 @@
             const level = form.studentLevel.value;
             const goal = form.studentGoal.value;
             const startDate = form.startDate.value;
+            const school = form.school.value;
             const notes = form.notes.value;
+            const listeningTime = parseFloat(form.listeningTime.value) || 0;
+            const speakingTime = parseFloat(form.speakingTime.value) || 0;
+            const readingTime = parseFloat(form.readingTime.value) || 0;
+            const writingTime = parseFloat(form.writingTime.value) || 0;
+            const courseInfo = form.courses.value;
+            const growthMessage = form.growthMessage.value;
+            const entranceExam = form.entranceExam.value;
+            const mockExam = form.mockExam.value;
+            const graduationExam = form.graduationExam.value;
+            const studentManagerEvaluation = form.studentManagerEvaluation.value;
             const photo = form.studentPhoto.files[0];
+            
+            // 收集老师寄语表格数据
+            const teacherMessages = [];
+            const rows = document.querySelectorAll('#teacherMessageTable tbody tr');
+            rows.forEach(row => {
+                const teacherName = row.querySelector('.teacher-name').value;
+                const message = row.querySelector('.teacher-message').value;
+                if (teacherName || message) {
+                    teacherMessages.push({ teacher: teacherName, message: message });
+                }
+            });
+            
+            // 收集考试成绩表格数据
+            const exams = [];
+            const examRows = document.querySelectorAll('#examTableBody tr');
+            examRows.forEach(row => {
+                const time = row.querySelector('.exam-time').value;
+                const listening = parseFloat(row.querySelector('.exam-listening').value) || 0;
+                const reading = parseFloat(row.querySelector('.exam-reading').value) || 0;
+                const writing = parseFloat(row.querySelector('.exam-writing').value) || 0;
+                const speaking = parseFloat(row.querySelector('.exam-speaking').value) || 0;
+                const total = parseFloat(row.querySelector('.exam-total').value) || 0;
+                if (time) {
+                    exams.push({ time, listening, reading, writing, speaking, total });
+                }
+            });
             
             if (!name || !age || !level || !goal || !startDate) {
                 alert('请填写所有必填字段');
@@ -158,7 +418,22 @@
             studentData.level = level;
             studentData.goal = goal;
             studentData.startDate = startDate;
+            studentData.school = school;
             studentData.notes = notes;
+            studentData.studyTime = {
+                listening: listeningTime,
+                speaking: speakingTime,
+                reading: readingTime,
+                writing: writingTime
+            };
+            studentData.courseInfo = courseInfo;
+            studentData.growthMessage = growthMessage;
+            studentData.entranceExam = entranceExam;
+            studentData.mockExam = mockExam;
+            studentData.graduationExam = graduationExam;
+            studentData.studentManagerEvaluation = studentManagerEvaluation;
+            studentData.teacherMessage = teacherMessages;
+            studentData.exams = exams;
             
             // 处理照片
             if (photo) {
@@ -188,9 +463,11 @@
                 // 保存到本地存储
                 saveToLocalStorage();
                 
+                // 更新学生选择下拉菜单
+                updateStudentSelect();
+                
                 alert('学生数据已保存');
-                // 重置表单
-                form.reset();
+                // 不重置表单，保持显示当前学生信息
             }
         }
         
@@ -272,7 +549,21 @@
                         goal: '提高英语水平',
                         startDate: new Date().toISOString().split('T')[0],
                         photo: '',
+                        school: '',
                         notes: '',
+                        studyTime: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        courseInfo: '',
+                        growthMessage: '',
+                        entranceExam: '',
+                        mockExam: '',
+                        graduationExam: '',
+                        studentManagerEvaluation: '',
+                        teacherMessage: [],
                         progress: {
                             listening: 0,
                             speaking: 0,
@@ -336,74 +627,116 @@
             const lines = courseData.split('\n');
             let importedCount = 0;
             let courseDates = [];
+            let headerFound = false;
             
-            // 解析课程日期
+            // 解析课程日期（适配不同格式）
             for (let i = 0; i < lines.length; i++) {
-                if (lines[i].includes('2026/4/11') || lines[i].includes('2026/4/18') || lines[i].includes('2026/4/25') || lines[i].includes('2026/5/1') || lines[i].includes('2026/5/2') || lines[i].includes('2026/5/16')) {
+                const line = lines[i].trim();
+                if (line.includes('星期五') || line.includes('星期六') || line.includes('星期日') || line.includes('星期一') || line.includes('星期二') || line.includes('4月17日') || line.includes('4月18日')) {
                     const dateParts = lines[i].split('\t').filter(p => p.trim() !== '');
-                    courseDates = dateParts.slice(4); // 从第5列开始是日期
+                    // 从第4列开始是日期
+                    for (let j = 3; j < dateParts.length; j++) {
+                        if (dateParts[j].trim() !== '') {
+                            courseDates.push(dateParts[j].trim());
+                        }
+                    }
+                    headerFound = true;
                     break;
                 }
+            }
+            
+            if (!headerFound) {
+                alert('未找到课程日期，请确保课程表格式正确');
+                return;
             }
             
             // 解析学生课程数据
             for (let i = 0; i < lines.length; i++) {
                 const parts = lines[i].split('\t').filter(p => p.trim() !== '');
-                if (parts.length >= 4 && !isNaN(parts[0]) && parts[2].trim() !== '') {
-                    const name = parts[2].trim();
-                    const grade = parts[3].trim();
-                    const notes = parts[4] ? parts[4].trim() : '';
+                if (parts.length >= 4) {
+                    // 尝试不同的列位置查找学生姓名
+                    let name = '';
+                    let grade = '';
                     
-                    // 查找或创建学生
-                    let student = allStudents.find(s => s.name === name);
-                    if (!student) {
-                        student = {
-                            name: name,
-                            age: '',
-                            level: 'intermediate',
-                            goal: '提高英语水平',
-                            startDate: new Date().toISOString().split('T')[0],
-                            photo: '',
-                            notes: notes,
-                            progress: {
-                                listening: 0,
-                                speaking: 0,
-                                reading: 0,
-                                writing: 0
-                            },
-                            timeline: [],
-                            exams: [],
-                            courses: []
-                        };
-                        allStudents.push(student);
+                    // 检查第一列是否为数字（编号）
+                    if (!isNaN(parts[0])) {
+                        // 格式：编号 班型 姓名 年级
+                        if (parts.length >= 4) {
+                            name = parts[2].trim();
+                            grade = parts[3].trim();
+                        }
                     } else {
-                        // 更新备注信息
-                        if (notes && !student.notes) {
-                            student.notes = notes;
+                        // 格式：姓名 班型 年级
+                        if (parts.length >= 3) {
+                            name = parts[0].trim();
+                            grade = parts[2].trim();
                         }
                     }
                     
-                    // 解析课程详情
-                    for (let j = 0; j < courseDates.length; j++) {
-                        const dateIndex = 5 + j * 2; // 课程详情从第6列开始，每两列一个日期
-                        if (parts[dateIndex] && parts[dateIndex].trim() !== '') {
-                            const courseDetail = parts[dateIndex].trim();
-                            const taskDetail = parts[dateIndex + 1] ? parts[dateIndex + 1].trim() : '';
-                            
-                            student.courses.push({
-                                date: courseDates[j].trim(),
-                                courseDetail: courseDetail,
-                                taskDetail: taskDetail
-                            });
-                            
-                            // 添加时间线项目
-                            student.timeline.push({
-                                title: '课程学习',
-                                content: `${courseDates[j].trim()}: ${courseDetail}\n任务: ${taskDetail}`,
-                                date: courseDates[j].trim()
-                            });
-                            
-                            importedCount++;
+                    if (name) {
+                        // 查找或创建学生
+                        let student = allStudents.find(s => s.name === name);
+                        if (!student) {
+                            student = {
+                                name: name,
+                                age: '',
+                                level: 'intermediate',
+                                goal: '提高英语水平',
+                                startDate: new Date().toISOString().split('T')[0],
+                                photo: '',
+                                notes: '',
+                                studyTime: {
+                                    listening: 0,
+                                    speaking: 0,
+                                    reading: 0,
+                                    writing: 0
+                                },
+                                courseInfo: '',
+                                growthMessage: '',
+                                progress: {
+                                    listening: 0,
+                                    speaking: 0,
+                                    reading: 0,
+                                    writing: 0
+                                },
+                                timeline: [],
+                                exams: [],
+                                courses: []
+                            };
+                            allStudents.push(student);
+                        }
+                        
+                        // 解析课程详情（从第4列或第3列开始，根据是否有编号）
+                        const courseStartIndex = !isNaN(parts[0]) ? 3 : 2;
+                        for (let j = 0; j < courseDates.length; j++) {
+                            const courseIndex = courseStartIndex + j;
+                            if (parts[courseIndex] && parts[courseIndex].trim() !== '' && parts[courseIndex].trim() !== '\'\'') {
+                                const courseDetail = parts[courseIndex].trim();
+                                
+                                // 生成日期
+                                let date = courseDates[j];
+                                // 尝试转换为具体日期
+                                if (date.includes('4月17日')) date = '2026/4/17';
+                                else if (date.includes('4月18日')) date = '2026/4/18';
+                                else if (date.includes('4月19日')) date = '2026/4/19';
+                                else if (date.includes('4月20日')) date = '2026/4/20';
+                                else if (date.includes('4.21-4.26')) date = '2026/4/21-2026/4/26';
+                                
+                                student.courses.push({
+                                    date: date,
+                                    courseDetail: courseDetail,
+                                    taskDetail: ''
+                                });
+                                
+                                // 添加时间线项目
+                                student.timeline.push({
+                                    title: '课程学习',
+                                    content: `${date}: ${courseDetail}`,
+                                    date: date
+                                });
+                                
+                                importedCount++;
+                            }
                         }
                     }
                 }
@@ -417,9 +750,353 @@
             document.getElementById('courseImport').value = '';
         }
         
+        // 批量导入学生信息
+        function batchImportStudentData() {
+            const batchData = document.getElementById('batchStudentImport').value.trim();
+            if (!batchData) {
+                alert('请输入批量导入学生信息');
+                return;
+            }
+            
+            const lines = batchData.split('\n').filter(line => line.trim() !== '');
+            let importedCount = 0;
+            
+            // 简单模式：自动识别各种格式
+            lines.forEach(line => {
+                if (line.trim() === '') return;
+                
+                // 尝试不同的分隔符
+                let parts = [];
+                if (line.includes(',')) {
+                    parts = line.split(',').map(p => p.trim());
+                } else if (line.includes('\t')) {
+                    parts = line.split('\t').map(p => p.trim());
+                } else {
+                    parts = line.split(/\s+/).map(p => p.trim());
+                }
+                
+                // 过滤空元素
+                parts = parts.filter(p => p !== '');
+                
+                if (parts.length >= 1) {
+                    // 至少有一个字段，假设是姓名
+                    const name = parts[0];
+                    
+                    // 查找或创建学生
+                    let student = allStudents.find(s => s.name === name);
+                    if (!student) {
+                        student = {
+                        name: name,
+                        age: '',
+                        level: 'intermediate',
+                        goal: '提高英语水平',
+                        startDate: new Date().toISOString().split('T')[0],
+                        photo: '',
+                        notes: '',
+                        studyTime: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        courseInfo: parts.length > 1 ? parts[1] : '',
+                        growthMessage: '',
+                        school: '',
+                        entranceExam: '',
+                        mockExam: '',
+                        graduationExam: '',
+                        studentManagerEvaluation: '',
+                        teacherMessage: '',
+                        progress: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        timeline: [],
+                        exams: [],
+                        courses: []
+                    };
+                        allStudents.push(student);
+                        
+                        // 添加初始时间线项目
+                        student.timeline.push({
+                            title: '开始学习',
+                            content: '开始学习之旅',
+                            date: student.startDate
+                        });
+                    } else {
+                        // 更新现有学生信息
+                        if (parts.length > 1) {
+                            student.courseInfo = parts[1];
+                        }
+                    }
+                    
+                    importedCount++;
+                }
+            });
+            
+            // 保存到本地存储
+            saveToLocalStorage();
+            
+            alert(`成功导入 ${importedCount} 条学生信息`);
+            // 清空导入框
+            document.getElementById('batchStudentImport').value = '';
+        }
+        
+        // 导入预设学生信息
+        function importPresetStudents() {
+            const presetStudents = [
+                { name: '张嘉恒', classType: '国高备考1V1', grade: '初三' },
+                { name: '黄书宸', classType: '雅思1V1', grade: '大三' },
+                { name: '柯欣妤', classType: 'AP-1V1 雅思1V1', grade: '高三' },
+                { name: '施弘湛', classType: 'Unlock预备1V1', grade: '初三' },
+                { name: '李简', classType: 'ALevel-1V1', grade: '高三' },
+                { name: '岳靖宇（森马）', classType: '雅思1V1', grade: '高三' },
+                { name: '薛佳怡（森马）', classType: '雅思1V1', grade: '高三' },
+                { name: '黄符翰林（森马）', classType: '雅思1V1', grade: '高三' },
+                { name: '张博鑫', classType: 'Unlock预备1V2', grade: '初一' },
+                { name: '张博奕', classType: 'Unlock预备1V2', grade: '初一' },
+                { name: '何欣诺', classType: 'Unlock预备1V1', grade: '初三' },
+                { name: '廖家欣', classType: '综合英语1V1', grade: '初三' },
+                { name: '张浩哲', classType: '雅思1V1', grade: '大一' }
+            ];
+            
+            let importedCount = 0;
+            
+            presetStudents.forEach(studentData => {
+                // 查找或创建学生
+                let student = allStudents.find(s => s.name === studentData.name);
+                if (!student) {
+                    student = {
+                        name: studentData.name,
+                        age: '',
+                        level: 'intermediate',
+                        goal: '提高英语水平',
+                        startDate: new Date().toISOString().split('T')[0],
+                        photo: '',
+                        notes: `班型: ${studentData.classType}, 年级: ${studentData.grade}`,
+                        studyTime: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        courseInfo: studentData.classType,
+                        growthMessage: '',
+                        school: '',
+                        entranceExam: '',
+                        mockExam: '',
+                        graduationExam: '',
+                        studentManagerEvaluation: '',
+                        teacherMessage: '',
+                        progress: {
+                            listening: 0,
+                            speaking: 0,
+                            reading: 0,
+                            writing: 0
+                        },
+                        timeline: [],
+                        exams: [],
+                        courses: []
+                    };
+                    allStudents.push(student);
+                    
+                    // 添加初始时间线项目
+                    student.timeline.push({
+                        title: '开始学习',
+                        content: '开始学习之旅',
+                        date: student.startDate
+                    });
+                    
+                    importedCount++;
+                } else {
+                    // 更新现有学生信息
+                    student.notes = `班型: ${studentData.classType}, 年级: ${studentData.grade}`;
+                    student.courseInfo = studentData.classType;
+                }
+            });
+            
+            // 保存到本地存储
+            saveToLocalStorage();
+            
+            // 更新学生选择下拉菜单
+            updateStudentSelect();
+            
+            alert(`成功导入 ${importedCount} 条预设学生信息`);
+        }
+        
+        // 编辑学生数据
+        function editStudentData() {
+            const studentSelect = document.getElementById('editStudentSelect');
+            const selectedName = studentSelect.value;
+            
+            if (!selectedName) {
+                alert('请选择要编辑的学生');
+                return;
+            }
+            
+            loadStudentData(selectedName);
+        }
+        
+        // 加载学生数据到表单
+        function loadStudentData(selectedName) {
+            // 查找学生
+            const student = allStudents.find(s => s.name === selectedName);
+            if (student) {
+                // 填充表单
+                document.getElementById('studentName').value = student.name;
+                document.getElementById('studentAge').value = student.age || '';
+                document.getElementById('studentLevel').value = student.level || 'intermediate';
+                document.getElementById('studentGoal').value = student.goal || '';
+                document.getElementById('startDate').value = student.startDate || '';
+                document.getElementById('school').value = student.school || '';
+                document.getElementById('notes').value = student.notes || '';
+                document.getElementById('listeningTime').value = student.studyTime?.listening || 0;
+                document.getElementById('speakingTime').value = student.studyTime?.speaking || 0;
+                document.getElementById('readingTime').value = student.studyTime?.reading || 0;
+                document.getElementById('writingTime').value = student.studyTime?.writing || 0;
+                document.getElementById('courses').value = student.courseInfo || '';
+                document.getElementById('growthMessage').value = student.growthMessage || '';
+                document.getElementById('entranceExam').value = student.entranceExam || '';
+                document.getElementById('mockExam').value = student.mockExam || '';
+                document.getElementById('graduationExam').value = student.graduationExam || '';
+                document.getElementById('studentManagerEvaluation').value = student.studentManagerEvaluation || '';
+                
+                // 填充老师寄语表格
+                const tableBody = document.querySelector('#teacherMessageTable tbody');
+                tableBody.innerHTML = '';
+                
+                const teacherMessages = Array.isArray(student.teacherMessage) ? student.teacherMessage : [];
+                if (teacherMessages.length === 0) {
+                    // 添加默认行
+                    const defaultRow = document.createElement('tr');
+                    defaultRow.innerHTML = `
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="text" class="teacher-name" placeholder="输入学科老师" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <textarea class="teacher-message" placeholder="输入寄语" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                            <button type="button" class="btn btn-sm btn-danger" onclick="removeTeacherMessageRow(this)">删除</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(defaultRow);
+                } else {
+                    // 添加学生的老师寄语行
+                    teacherMessages.forEach(msg => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="text" class="teacher-name" value="${msg.teacher || ''}" placeholder="输入学科老师" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <textarea class="teacher-message" placeholder="输入寄语" style="width: 100%; padding: 5px; height: 80px;">${msg.message || ''}</textarea>
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                <button type="button" class="btn btn-sm btn-danger" onclick="removeTeacherMessageRow(this)">删除</button>
+                            </td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+                
+                // 填充考试成绩表格
+                const examTableBody = document.querySelector('#examTableBody');
+                examTableBody.innerHTML = '';
+                
+                const exams = Array.isArray(student.exams) ? student.exams : [];
+                if (exams.length === 0) {
+                    // 添加默认行
+                    const defaultRow = document.createElement('tr');
+                    defaultRow.innerHTML = `
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="date" class="exam-time" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="number" class="exam-listening" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="number" class="exam-reading" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="number" class="exam-writing" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="number" class="exam-speaking" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="number" class="exam-total" min="1" max="9" step="0.5" placeholder="1-9" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                            <button type="button" class="btn btn-sm btn-danger" onclick="removeExamRow(this)">删除</button>
+                        </td>
+                    `;
+                    examTableBody.appendChild(defaultRow);
+                } else {
+                    // 添加学生的考试记录行
+                    exams.forEach(exam => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="date" class="exam-time" value="${exam.time || ''}" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="number" class="exam-listening" min="1" max="9" step="0.5" value="${exam.listening || ''}" placeholder="1-9" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="number" class="exam-reading" min="1" max="9" step="0.5" value="${exam.reading || ''}" placeholder="1-9" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="number" class="exam-writing" min="1" max="9" step="0.5" value="${exam.writing || ''}" placeholder="1-9" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="number" class="exam-speaking" min="1" max="9" step="0.5" value="${exam.speaking || ''}" placeholder="1-9" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="number" class="exam-total" min="1" max="9" step="0.5" value="${exam.total || ''}" placeholder="1-9" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                <button type="button" class="btn btn-sm btn-danger" onclick="removeExamRow(this)">删除</button>
+                            </td>
+                        `;
+                        examTableBody.appendChild(row);
+                    });
+                }
+            }
+        }
+        
+        // 更新学生选择下拉菜单
+        function updateStudentSelect() {
+            const studentSelect = document.getElementById('editStudentSelect');
+            studentSelect.innerHTML = '<option value="">请选择学生</option>';
+            
+            allStudents.forEach(student => {
+                const option = document.createElement('option');
+                option.value = student.name;
+                option.textContent = student.name;
+                studentSelect.appendChild(option);
+            });
+        }
+        
+        // 为学生选择下拉菜单添加change事件监听器
+        document.addEventListener('DOMContentLoaded', function() {
+            const editStudentSelect = document.getElementById('editStudentSelect');
+            if (editStudentSelect) {
+                editStudentSelect.addEventListener('change', function() {
+                    const selectedName = this.value;
+                    if (selectedName) {
+                        loadStudentData(selectedName);
+                    }
+                });
+            }
+        });
+        
         // 初始化
         window.addEventListener('load', function() {
             loadFromLocalStorage();
+            updateStudentSelect();
         });
     </script>
 </body>

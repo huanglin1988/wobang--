@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导入学生信息</title>
+</head>
+<body>
+    <h1>正在导入学生信息...</h1>
+    <p>请稍等，系统正在处理学生信息导入。</p>
+    
+    <script src="import-students.js"></script>
+    <script>
+        // 导入完成后显示消息
+        setTimeout(() => {
+            document.querySelector('h1').textContent = '学生信息导入完成';
+            document.querySelector('p').textContent = '您可以关闭此页面并返回学生成长轨迹系统查看导入的学生信息。';
+        }, 1000);
+    </script>
+</body>
+</html>

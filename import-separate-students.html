@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分离学生</title>
+</head>
+<body>
+    <h1>分离张博鑫和张博奕</h1>
+    <p>点击按钮分离学生...</p>
+    <button onclick="separateStudents()">分离学生</button>
+    <div id="result"></div>
+    
+    <script>
+        function separateStudents() {
+            // 从本地存储加载数据
+            let allStudents = JSON.parse(localStorage.getItem('students')) || [];
+            
+            // 查找并移除张博鑫&张博奕
+            const index = allStudents.findIndex(s => s.name === '张博鑫&张博奕');
+            if (index !== -1) {
+                allStudents.splice(index, 1);
+            }
+            
+            // 添加张博鑫和张博奕
+            const zhangBoxin = {
+                name: '张博鑫',
+                age: '',
+                level: 'intermediate',
+                goal: '提高英语水平',
+                startDate: new Date().toISOString().split('T')[0],
+                photo: '',
+                notes: '班型: Unlock预备1V2, 年级: 初一',
+                studyTime: {
+                    listening: 0,
+                    speaking: 0,
+                    reading: 0,
+                    writing: 0
+                },
+                courseInfo: 'Unlock预备1V2',
+                growthMessage: '',
+                school: '',
+                entranceExam: '',
+                mockExam: '',
+                graduationExam: '',
+                studentManagerEvaluation: '',
+                teacherMessage: '',
+                progress: {
+                    listening: 0,
+                    speaking: 0,
+                    reading: 0,
+                    writing: 0
+                },
+                timeline: [{
+                    title: '开始学习',
+                    content: '开始学习之旅',
+                    date: new Date().toISOString().split('T')[0]
+                }],
+                exams: [],
+                courses: []
+            };
+            
+            const zhangBoyi = {
+                name: '张博奕',
+                age: '',
+                level: 'intermediate',
+                goal: '提高英语水平',
+                startDate: new Date().toISOString().split('T')[0],
+                photo: '',
+                notes: '班型: Unlock预备1V2, 年级: 初一',
+                studyTime: {
+                    listening: 0,
+                    speaking: 0,
+                    reading: 0,
+                    writing: 0
+                },
+                courseInfo: 'Unlock预备1V2',
+                growthMessage: '',
+                school: '',
+                entranceExam: '',
+                mockExam: '',
+                graduationExam: '',
+                studentManagerEvaluation: '',
+                teacherMessage: '',
+                progress: {
+                    listening: 0,
+                    speaking: 0,
+                    reading: 0,
+                    writing: 0
+                },
+                timeline: [{
+                    title: '开始学习',
+                    content: '开始学习之旅',
+                    date: new Date().toISOString().split('T')[0]
+                }],
+                exams: [],
+                courses: []
+            };
+            
+            allStudents.push(zhangBoxin);
+            allStudents.push(zhangBoyi);
+            
+            // 保存到本地存储
+            localStorage.setItem('students', JSON.stringify(allStudents));
+            
+            document.getElementById('result').innerHTML = '<p>成功分离张博鑫和张博奕为两个独立的学生</p>';
+        }
+    </script>
+</body>
+</html>
