@@ -162,6 +162,41 @@
                                 </table>
                             </div>
                         </div>
+                        
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>感动瞬间</label>
+                            <div style="margin-bottom: 10px;">
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="addMemoryRow()">添加感动瞬间</button>
+                            </div>
+                            <div style="max-height: 300px; overflow-y: auto;">
+                                <table id="memoryTable" style="width: 100%; border-collapse: collapse; border: 1px solid #ddd;">
+                                    <thead>
+                                        <tr style="background-color: #f2f2f2;">
+                                            <th style="padding: 10px; border: 1px solid #ddd;">日期</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">描述</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd;">照片</th>
+                                            <th style="padding: 10px; border: 1px solid #ddd; width: 80px;">操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="memoryTableBody">
+                                        <tr>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="date" class="memory-date" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <textarea class="memory-description" placeholder="输入感动瞬间描述" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                                <input type="file" class="memory-photo" accept="image/*" style="width: 100%; padding: 5px;">
+                                            </td>
+                                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                                <button type="button" class="btn btn-sm btn-danger" onclick="removeMemoryRow(this)">删除</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                         <div class="form-group" style="margin-top: 20px;">
                             <label for="studentManagerEvaluation">学管评价</label>
                             <textarea id="studentManagerEvaluation" name="studentManagerEvaluation" placeholder="输入学管评价"></textarea>
@@ -356,6 +391,38 @@
             }
         }
         
+        // 添加感动瞬间行
+        function addMemoryRow() {
+            const tableBody = document.querySelector('#memoryTableBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="date" class="memory-date" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <textarea class="memory-description" placeholder="输入感动瞬间描述" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd;">
+                    <input type="file" class="memory-photo" accept="image/*" style="width: 100%; padding: 5px;">
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeMemoryRow(this)">删除</button>
+                </td>
+            `;
+            tableBody.appendChild(newRow);
+        }
+        
+        // 删除感动瞬间行
+        function removeMemoryRow(button) {
+            const row = button.closest('tr');
+            const tableBody = row.closest('tbody');
+            if (tableBody.children.length > 1) {
+                row.remove();
+            } else {
+                alert('至少需要保留一行感动瞬间');
+            }
+        }
+        
         // 添加学生数据
         function addStudentData() {
             const form = document.getElementById('studentForm');
@@ -404,6 +471,25 @@
                 }
             });
             
+            // 收集感动瞬间表格数据
+            const memories = [];
+            const memoryRows = document.querySelectorAll('#memoryTableBody tr');
+            const photoFiles = [];
+            
+            memoryRows.forEach((row, index) => {
+                const date = row.querySelector('.memory-date').value;
+                const description = row.querySelector('.memory-description').value;
+                const photoInput = row.querySelector('.memory-photo');
+                const photo = photoInput.files[0];
+                
+                if (date || description || photo) {
+                    memories.push({ date, description, photo: null });
+                    if (photo) {
+                        photoFiles.push({ index, file: photo });
+                    }
+                }
+            });
+            
             if (!name || !age || !level || !goal || !startDate) {
                 alert('请填写所有必填字段');
                 return;
@@ -434,18 +520,36 @@
             studentData.studentManagerEvaluation = studentManagerEvaluation;
             studentData.teacherMessage = teacherMessages;
             studentData.exams = exams;
+            studentData.memories = memories;
             
             // 处理照片
-            if (photo) {
+            function processPhotos(index) {
+                if (index >= photoFiles.length) {
+                    // 所有照片处理完成
+                    if (photo) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            studentData.photo = e.target.result;
+                            saveStudent();
+                        };
+                        reader.readAsDataURL(photo);
+                    } else {
+                        saveStudent();
+                    }
+                    return;
+                }
+                
+                const { index: memoryIndex, file } = photoFiles[index];
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    studentData.photo = e.target.result;
-                    saveStudent();
+                    studentData.memories[memoryIndex].photo = e.target.result;
+                    processPhotos(index + 1);
                 };
-                reader.readAsDataURL(photo);
-            } else {
-                saveStudent();
+                reader.readAsDataURL(file);
             }
+            
+            // 开始处理照片
+            processPhotos(0);
             
             function saveStudent() {
                 // 添加初始时间线项目
@@ -1062,6 +1166,52 @@
                             </td>
                         `;
                         examTableBody.appendChild(row);
+                    });
+                }
+                
+                // 填充感动瞬间表格
+                const memoryTableBody = document.querySelector('#memoryTableBody');
+                memoryTableBody.innerHTML = '';
+                
+                const memories = Array.isArray(student.memories) ? student.memories : [];
+                if (memories.length === 0) {
+                    // 添加默认行
+                    const defaultRow = document.createElement('tr');
+                    defaultRow.innerHTML = `
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="date" class="memory-date" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <textarea class="memory-description" placeholder="输入感动瞬间描述" style="width: 100%; padding: 5px; height: 80px;"></textarea>
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd;">
+                            <input type="file" class="memory-photo" accept="image/*" style="width: 100%; padding: 5px;">
+                        </td>
+                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                            <button type="button" class="btn btn-sm btn-danger" onclick="removeMemoryRow(this)">删除</button>
+                        </td>
+                    `;
+                    memoryTableBody.appendChild(defaultRow);
+                } else {
+                    // 添加学生的感动瞬间行
+                    memories.forEach(memory => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="date" class="memory-date" value="${memory.date || ''}" style="width: 100%; padding: 5px;">
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <textarea class="memory-description" placeholder="输入感动瞬间描述" style="width: 100%; padding: 5px; height: 80px;">${memory.description || ''}</textarea>
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">
+                                <input type="file" class="memory-photo" accept="image/*" style="width: 100%; padding: 5px;">
+                                ${memory.photo ? '<br><img src="' + memory.photo + '" style="width: 100px; height: auto; margin-top: 5px; border-radius: 4px;">' : ''}
+                            </td>
+                            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">
+                                <button type="button" class="btn btn-sm btn-danger" onclick="removeMemoryRow(this)">删除</button>
+                            </td>
+                        `;
+                        memoryTableBody.appendChild(row);
                     });
                 }
             }
